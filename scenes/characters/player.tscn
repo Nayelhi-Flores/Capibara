@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://kqsxj5nd6ed0"]
+
+[ext_resource type="Script" uid="uid://3b0o3twoxyl4" path="res://scripts/player/Player.cs" id="1_rp718"]
+[ext_resource type="Texture2D" uid="uid://b7trlgr8gedhr" path="res://assets/sprites/characters/capy/idle/Idle-0.png" id="2_atpat"]
+[ext_resource type="Texture2D" uid="uid://boqhmeqn3xldv" path="res://assets/sprites/characters/capy/fall/Fall.png" id="2_jk2m4"]
+[ext_resource type="Texture2D" uid="uid://hbko5evljvs2" path="res://assets/sprites/characters/capy/idle/Idle-1.png" id="3_kqtwu"]
+[ext_resource type="Texture2D" uid="uid://dbvowpgokc3gx" path="res://assets/sprites/characters/capy/idle/Idle-2.png" id="4_6eyoc"]
+[ext_resource type="Texture2D" uid="uid://docttfuh3v8e1" path="res://assets/sprites/characters/capy/idle/Idle-3.png" id="5_eojnx"]
+[ext_resource type="Texture2D" uid="uid://c7vt61g8gqvlc" path="res://assets/sprites/characters/capy/jump/Jump-0.png" id="7_xhtjm"]
+[ext_resource type="Texture2D" uid="uid://cxgr771qi2gti" path="res://assets/sprites/characters/capy/jump/Jump-1.png" id="8_k4v7y"]
+[ext_resource type="Texture2D" uid="uid://d0lrpo3715vi6" path="res://assets/sprites/characters/capy/jump/Jump-2.png" id="9_xrqxk"]
+[ext_resource type="Texture2D" uid="uid://cr82edik66qmh" path="res://assets/sprites/characters/capy/run/Run-0.png" id="10_g66nw"]
+[ext_resource type="Texture2D" uid="uid://vxh8xjpkm8kn" path="res://assets/sprites/characters/capy/run/Run-1.png" id="11_rpnd8"]
+[ext_resource type="Texture2D" uid="uid://bbuffa5ukchwq" path="res://assets/sprites/characters/capy/run/Run-2.png" id="12_d6tgn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qgnko"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jk2m4")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_atpat")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kqtwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6eyoc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_eojnx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_xhtjm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_k4v7y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_xrqxk")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_g66nw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_rpnd8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_d6tgn")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_atpat"]
+radius = 57.0
+height = 150.0
+
+[node name="Player" type="CharacterBody2D" unique_id=767031719]
+script = ExtResource("1_rp718")
+
+[node name="MainSprite" type="AnimatedSprite2D" parent="." unique_id=2118510435]
+sprite_frames = SubResource("SpriteFrames_qgnko")
+animation = &"run"
+
+[node name="Balloons" type="Node2D" parent="." unique_id=463313444]
+
+[node name="Red" type="Sprite2D" parent="Balloons" unique_id=864199044]
+
+[node name="Orange" type="Sprite2D" parent="Balloons" unique_id=1543351783]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=617721081]
+position = Vector2(-1, 85)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_atpat")

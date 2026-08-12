@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c6slvx6oxxdh6"]
+
+[ext_resource type="Script" uid="uid://dqro180rqd4ms" path="res://scripts/autoloads/GameManager.cs" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://kqsxj5nd6ed0" path="res://scenes/characters/player.tscn" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://yeqwi5c2kvn3" path="res://scenes/plataforma.tscn" id="3_0hol4"]
+
+[node name="Node2D" type="Node2D" unique_id=1662507231]
+script = ExtResource("1_wtcfe")
+
+[node name="Player" parent="." unique_id=767031719 instance=ExtResource("2_epypp")]
+position = Vector2(44, -2)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1389840818]
+
+[node name="Plataforma" parent="." unique_id=582557410 instance=ExtResource("3_0hol4")]
+position = Vector2(285, 425)
+scale = Vector2(50, 50)

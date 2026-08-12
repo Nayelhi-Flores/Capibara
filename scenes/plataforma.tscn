@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://yeqwi5c2kvn3"]
+
+[ext_resource type="Texture2D" uid="uid://c7d8oqo4dt24x" path="res://assets/sprites/world/plataforma.png" id="1_rkcww"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkcww"]
+size = Vector2(40, 5)
+
+[node name="Plataforma" type="Sprite2D" unique_id=582557410]
+texture = ExtResource("1_rkcww")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1740216217]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1726129862]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_rkcww")
